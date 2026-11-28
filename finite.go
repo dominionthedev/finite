@@ -1,8 +1,7 @@
 // Package finite is the entry point for building visuals programmatically.
 //
-// Design: you compose visuals (layers, shapes, widgets). SVG is the medium
-// and system underneath — how those visuals are represented and exchanged —
-// not the thing you have to think about first.
+// You compose visuals (layers, shapes, widgets). SVG is the medium
+// and system underneath — how those visuals are represented and exchanged
 //
 //	visual := finite.New(800, 600).WithBackground("#0a0a14")
 //	visual.Layer("content").Add(draw.NewCircle(400, 300, 80, draw.Fill("#a78bfa")))
@@ -14,9 +13,6 @@
 //   - geom: transforms
 //   - widget / instance: reusable components
 //   - decode / validate: import and audit
-//
-// Naming note: Finite deals in visuals. Higher-level composition of mixed
-// media fragments into editorial "scenes" is a separate concern (e.g. Alolyte).
 package finite
 
 import "github.com/dominionthedev/finite/doc"
