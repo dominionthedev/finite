@@ -8,6 +8,7 @@ import (
 	"sync/atomic"
 
 	"github.com/dominionthedev/finite/geom"
+	"github.com/dominionthedev/finite/motion"
 )
 
 // shapeCounter generates unique IDs for inline defs (filters, gradients).
@@ -27,22 +28,23 @@ type fillProvider interface {
 }
 
 type shapeStyle struct {
-	fill          string // hex color, "none", or url(#id)
-	fillDef       string // optional gradient/pattern def to inline
-	stroke        string
-	strokeWidth   float64
-	strokeDash    string // e.g. "4 2"
-	strokeLinecap string // butt | round | square
+	fill           string // hex color, "none", or url(#id)
+	fillDef        string // optional gradient/pattern def to inline
+	stroke         string
+	strokeWidth    float64
+	strokeDash     string // e.g. "4 2"
+	strokeLinecap  string // butt | round | square
 	strokeLinejoin string // miter | round | bevel
-	opacity       float64
-	filter        *Filter
-	clip          *ClipPath
-	mask          *Mask
-	transform     string // raw SVG transform attribute value
-	title         string // accessible name (<title> child)
-	desc          string // accessible description (<desc> child)
-	ariaLabel     string // aria-label attribute
-	role          string // ARIA role
+	opacity        float64
+	filter         *Filter
+	clip           *ClipPath
+	mask           *Mask
+	transform      string // raw SVG transform attribute value
+	title          string // accessible name (<title> child)
+	desc           string // accessible description (<desc> child)
+	ariaLabel      string // aria-label attribute
+	role           string // ARIA role
+	anims          []*motion.Anim
 }
 
 // buildDefs returns the inline <defs> block if the shape needs one.
@@ -114,9 +116,9 @@ func wrap(defs, content string) string {
 	return "<g>" + defs + content + "</g>"
 }
 
-// elementMarkup builds a shape element; uses open/close form when title/desc are set.
-func elementMarkup(tag, attrs, title, desc string) string {
-	body := a11yContent(title, desc)
+// elementMarkup builds a shape element; uses open/close form when title/desc/anims are set.
+func elementMarkup(tag, attrs, title, desc string, anims ...*motion.Anim) string {
+	body := a11yContent(title, desc) + motion.RenderAll(anims)
 	if body == "" {
 		return "<" + tag + attrs + "/>"
 	}
@@ -234,6 +236,11 @@ func Role(role string) ShapeOption {
 	return func(s *shapeStyle) { s.role = role }
 }
 
+// Animate attaches one or more declarative animations (see motion package).
+func Animate(anims ...*motion.Anim) ShapeOption {
+	return func(s *shapeStyle) { s.anims = append(s.anims, anims...) }
+}
+
 // Circle represents an SVG <circle> element.
 type Circle struct {
 	cx, cy, r float64
@@ -253,7 +260,7 @@ func NewCircle(cx, cy, r float64, opts ...ShapeOption) *Circle {
 // Render generates the SVG XML for the circle.
 func (c *Circle) Render() (string, error) {
 	attrs := fmt.Sprintf(` cx="%.4f" cy="%.4f" r="%.4f"%s`, c.cx, c.cy, c.r, c.style.attrString())
-	el := elementMarkup("circle", attrs, c.style.title, c.style.desc)
+	el := elementMarkup("circle", attrs, c.style.title, c.style.desc, c.style.anims...)
 	return wrap(c.style.buildDefs(), el), nil
 }
 
@@ -276,7 +283,7 @@ func NewEllipse(cx, cy, rx, ry float64, opts ...ShapeOption) *Ellipse {
 // Render generates the SVG XML for the ellipse.
 func (e *Ellipse) Render() (string, error) {
 	attrs := fmt.Sprintf(` cx="%.4f" cy="%.4f" rx="%.4f" ry="%.4f"%s`, e.cx, e.cy, e.rx, e.ry, e.style.attrString())
-	el := elementMarkup("ellipse", attrs, e.style.title, e.style.desc)
+	el := elementMarkup("ellipse", attrs, e.style.title, e.style.desc, e.style.anims...)
 	return wrap(e.style.buildDefs(), el), nil
 }
 
@@ -322,7 +329,7 @@ func (r *Rect) Render() (string, error) {
 	}
 	attrs := fmt.Sprintf(` x="%.4f" y="%.4f" width="%.4f" height="%.4f"%s%s`,
 		r.x, r.y, r.w, r.h, rx, r.style.attrString())
-	el := elementMarkup("rect", attrs, r.style.title, r.style.desc)
+	el := elementMarkup("rect", attrs, r.style.title, r.style.desc, r.style.anims...)
 	return wrap(r.style.buildDefs(), el), nil
 }
 
@@ -345,7 +352,7 @@ func NewLine(x1, y1, x2, y2 float64, opts ...ShapeOption) *Line {
 // Render generates the SVG XML for the line.
 func (l *Line) Render() (string, error) {
 	attrs := fmt.Sprintf(` x1="%.4f" y1="%.4f" x2="%.4f" y2="%.4f"%s`, l.x1, l.y1, l.x2, l.y2, l.style.attrString())
-	el := elementMarkup("line", attrs, l.style.title, l.style.desc)
+	el := elementMarkup("line", attrs, l.style.title, l.style.desc, l.style.anims...)
 	return wrap(l.style.buildDefs(), el), nil
 }
 
@@ -424,6 +431,6 @@ func (p *Path) SetD(d string) *Path {
 // Render generates the SVG XML for the path.
 func (p *Path) Render() (string, error) {
 	attrs := fmt.Sprintf(` d="%s"%s`, strings.TrimSpace(p.d.String()), p.style.attrString())
-	el := elementMarkup("path", attrs, p.style.title, p.style.desc)
+	el := elementMarkup("path", attrs, p.style.title, p.style.desc, p.style.anims...)
 	return wrap(p.style.buildDefs(), el), nil
 }

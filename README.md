@@ -15,6 +15,7 @@ composition into clean, scalable SVG.
 - **Paint & effects** — fills, strokes (dash / cap / join), gradients, filters, clip, mask, pattern
 - **Widgets** — reusable components with ID namespacing
 - **Import / validate** — decode existing SVG; audit IDs and references
+- **Motion** — declarative animation (SMIL) on shapes and groups
 - **Accessibility** — title, desc, role, aria
 - **Zero external deps** in core packages
 
@@ -62,6 +63,7 @@ func main() {
 | [`doc`](./docs/doc.md) | Visual/document, layers, viewBox, a11y |
 | [`draw`](./docs/draw.md) | Shapes, text, paint, effects, groups |
 | [`geom`](./docs/geom.md) | Affine matrices and transforms |
+| [`motion`](./docs/motion.md) | Declarative animation |
 | [`widget`](./docs/widget.md) | Reusable components |
 | [`instance`](./docs/instance.md) | Place widgets with transforms |
 | [`decode`](./docs/decode.md) | Import existing SVG |

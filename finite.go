@@ -1,18 +1,18 @@
 // Package finite is the entry point for building visuals programmatically.
 //
-// You compose visuals (layers, shapes, widgets). SVG is the medium
-// and system underneath — how those visuals are represented and exchanged
+// Finite is a Go library for beautiful, animated visuals. SVG is the medium
+// and system underneath — not a higher-level host product.
 //
 //	visual := finite.New(800, 600).WithBackground("#0a0a14")
 //	visual.Layer("content").Add(draw.NewCircle(400, 300, 80, draw.Fill("#a78bfa")))
 //	_ = visual.Export("out.svg")
 //
-// Core building blocks live in subpackages:
-//   - doc: visual/document, layers
-//   - draw: geometry, paint, effects
-//   - geom: transforms
-//   - widget / instance: reusable components
-//   - decode / validate: import and audit
+// Core packages: doc (visual/layers), draw (geometry/paint/effects), geom,
+// motion (declarative animation), widget/instance, decode/validate.
+//
+// Roadmap capabilities (library, not random add-ons): 3D-adjacent helpers,
+// extensive styling, a JS side that can drive the same visual tree (e.g. GSAP),
+// and ambitious raster→SVG tracing. Finite Studio (TUI) will sit on this API.
 package finite
 
 import "github.com/dominionthedev/finite/doc"

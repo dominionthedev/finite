@@ -32,7 +32,7 @@ func NewPolygon(points []Point, opts ...ShapeOption) *Polygon {
 // Render generates the SVG for the polygon.
 func (p *Polygon) Render() (string, error) {
 	attrs := fmt.Sprintf(` points="%s"%s`, formatPoints(p.points), p.style.attrString())
-	el := elementMarkup("polygon", attrs, p.style.title, p.style.desc)
+	el := elementMarkup("polygon", attrs, p.style.title, p.style.desc, p.style.anims...)
 	return wrap(p.style.buildDefs(), el), nil
 }
 
@@ -57,7 +57,7 @@ func NewPolyline(points []Point, opts ...ShapeOption) *Polyline {
 // Render generates the SVG for the polyline.
 func (p *Polyline) Render() (string, error) {
 	attrs := fmt.Sprintf(` points="%s"%s`, formatPoints(p.points), p.style.attrString())
-	el := elementMarkup("polyline", attrs, p.style.title, p.style.desc)
+	el := elementMarkup("polyline", attrs, p.style.title, p.style.desc, p.style.anims...)
 	return wrap(p.style.buildDefs(), el), nil
 }
 

@@ -4,6 +4,8 @@ package draw
 import (
 	"fmt"
 	"strings"
+
+	"github.com/dominionthedev/finite/motion"
 )
 
 // TextAnchor defines the horizontal alignment of text.
@@ -125,6 +127,11 @@ func TextRole(role string) TextOption {
 	return func(t *Text) { t.style.role = role }
 }
 
+// TextAnimate attaches declarative animations to the text element.
+func TextAnimate(anims ...*motion.Anim) TextOption {
+	return func(t *Text) { t.style.anims = append(t.style.anims, anims...) }
+}
+
 // Render generates the SVG XML for the text element.
 func (t *Text) Render() (string, error) {
 	var attrs strings.Builder
@@ -147,7 +154,7 @@ func (t *Text) Render() (string, error) {
 
 	attrs.WriteString(t.style.attrString())
 
-	body := a11yContent(t.style.title, t.style.desc) + xmlEscape(t.content)
+	body := a11yContent(t.style.title, t.style.desc) + motion.RenderAll(t.style.anims) + xmlEscape(t.content)
 	el := fmt.Sprintf(`<text%s>%s</text>`, attrs.String(), body)
 	return wrap(t.style.buildDefs(), el), nil
 }

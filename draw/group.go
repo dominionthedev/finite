@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/dominionthedev/finite/geom"
+	"github.com/dominionthedev/finite/motion"
 )
 
 // Group represents an SVG <g> element. It is the primary composition primitive
@@ -25,6 +26,7 @@ type Group struct {
 	desc         string
 	ariaLabel    string
 	role         string
+	anims        []*motion.Anim
 	children     []interface{ Render() (string, error) }
 }
 
@@ -91,6 +93,11 @@ func GroupAriaLabel(label string) GroupOption {
 // GroupRole sets the ARIA role on the group.
 func GroupRole(role string) GroupOption {
 	return func(g *Group) { g.role = role }
+}
+
+// GroupAnimate attaches declarative animations to the group.
+func GroupAnimate(anims ...*motion.Anim) GroupOption {
+	return func(g *Group) { g.anims = append(g.anims, anims...) }
 }
 
 // NewGroup creates an empty Group.
@@ -230,6 +237,7 @@ func (g *Group) Render() (string, error) {
 	sb.WriteString(a11yAttrs(g.role, g.ariaLabel))
 	sb.WriteString(">")
 	sb.WriteString(a11yContent(g.title, g.desc))
+	sb.WriteString(motion.RenderAll(g.anims))
 
 	for i, child := range g.children {
 		svg, err := child.Render()
