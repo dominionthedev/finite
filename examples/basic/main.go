@@ -10,6 +10,7 @@ import (
 	"github.com/dominionthedev/finite/doc"
 	"github.com/dominionthedev/finite/draw"
 	"github.com/dominionthedev/finite/geom"
+	"github.com/dominionthedev/finite/motion"
 	"github.com/dominionthedev/finite/instance"
 	"github.com/dominionthedev/finite/validate"
 	"github.com/dominionthedev/finite/widget"
@@ -89,6 +90,7 @@ func main() {
 				draw.S("100%", "#f0abfc", 1.0),
 			)),
 			draw.TextFilter(draw.Glow("text-glow", 6)),
+			draw.TextAnimate(motion.Opacity("0.7", "1", "2s", motion.WithRepeat(motion.RepeatForever))),
 			draw.Centered(),
 		),
 		draw.NewText("programmable svg", 400, 350,

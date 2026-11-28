@@ -29,6 +29,7 @@ Finite uses a functional options pattern for styling:
 - `FillPattern(p *Pattern)`
 - `Transform(m geom.Matrix)` / `TransformString(t string)`
 - `Title` / `Desc` / `AriaLabel` / `Role` (accessibility)
+- `Animate(anims ...*motion.Anim)` — declarative motion (see motion package)
 
 ## Gradients
 
@@ -57,7 +58,7 @@ g.Add(
 canvas.Add(g)
 ```
 
-Options: `GroupID`, `GroupTransform`, `GroupTransformString`, `GroupOpacity`, `GroupFilter`, `GroupClip`, `GroupMask`.
+Options: `GroupID`, `GroupTransform`, `GroupTransformString`, `GroupOpacity`, `GroupFilter`, `GroupClip`, `GroupMask`, `GroupAnimate`.
 Chainable methods: `Add`, `Translate`, `Rotate`, `RotateAround`, `Scale`, `ScaleUniform`, `SetTransform`.
 
 

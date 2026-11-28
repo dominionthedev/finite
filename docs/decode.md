@@ -1,14 +1,17 @@
 # Module: decode
 
-The `decode` module allows importing existing SVG files or raw SVG bytes into Finite's native document format.
+Import existing SVG into Finite’s document model.
 
-## API Reference
+## API
 
-### `func File(path string) (*doc.Document, error)`
-Reads an SVG file from disk and returns a `doc.Document`.
+```go
+d, err := decode.File("icon.svg")
+// or
+d, err := decode.Bytes(svgBytes)
+```
 
-### `func Bytes(data []byte) (*doc.Document, error)`
-Parses raw SVG bytes into a `doc.Document`.
+Supports common elements (shapes, groups, text, basic transforms) and re-injects
+`<defs>` as raw fragments. Round-trip is best-effort: Finite is primarily an
+authoring library; decode exists so you can start from existing markup.
 
-## How it works
-The decoder parses the XML structure and maps standard SVG elements (`circle`, `rect`, `path`, etc.) to Finite's `draw` types. Unknown elements are preserved as `RawElement` to ensure fidelity.
+Prefer `validate.Document` after decode when integrity matters.

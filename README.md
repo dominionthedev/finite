@@ -1,29 +1,24 @@
-# Finite ✦ Programmable visuals (SVG medium)
+# Finite
 
-Finite is a Go library for **programmatically creating visuals**. SVG is the
-medium and system behind those visuals — the representation layer — not the
-primary mental model.
+**Programmable visuals in Go. SVG is the medium.**
 
-You compose visuals, layers, shapes, and widgets in Go. Finite turns that
-composition into clean, scalable SVG.
+Finite is a library for building **beautiful, animated visuals** from code.
+You compose structure, paint, and motion; Finite materializes clean SVG.
 
-## Features
+A later **Finite Studio** TUI will use this same API. Planned library
+capabilities (not separate products): deeper 3D-adjacent helpers, richer
+styling, a JS companion that can drive the visual tree (e.g. GSAP), and
+raster→SVG tracing.
 
-- **Visual model** — `finite.New` → layers → groups → shapes / widgets
-- **Geometry** — affine transforms, isometric / oblique helpers
-- **Drawing** — shapes, paths (incl. arcs), polygons, polylines, text
-- **Paint & effects** — fills, strokes (dash / cap / join), gradients, filters, clip, mask, pattern
-- **Widgets** — reusable components with ID namespacing
-- **Import / validate** — decode existing SVG; audit IDs and references
-- **Motion** — declarative animation (SMIL) on shapes and groups
-- **Accessibility** — title, desc, role, aria
-- **Zero external deps** in core packages
+[![CI](https://github.com/dominionthedev/finite/actions/workflows/ci.yml/badge.svg)](https://github.com/dominionthedev/finite/actions/workflows/ci.yml)
 
 ## Install
 
 ```bash
-go get github.com/dominionthedev/finite
+go get github.com/dominionthedev/finite@latest
 ```
+
+Requires Go 1.22+.
 
 ## Quick start
 
@@ -33,54 +28,80 @@ package main
 import (
 	"github.com/dominionthedev/finite"
 	"github.com/dominionthedev/finite/draw"
+	"github.com/dominionthedev/finite/motion"
 )
 
 func main() {
 	visual := finite.New(800, 600).
 		WithBackground("#0a0a14").
-		WithTitle("Orb").
+		WithTitle("Pulse").
 		WithRole("img")
 
 	visual.Layer("content").Add(
-		draw.NewCircle(400, 300, 100,
+		draw.NewCircle(400, 300, 72,
 			draw.Fill("#a78bfa"),
-			draw.WithFilter(draw.Glow("g", 8)),
+			draw.Animate(
+				motion.Opacity("0.4", "1", "1.2s", motion.WithRepeat(motion.RepeatForever)),
+			),
 		),
-		draw.NewPolyline([]draw.Point{
-			draw.Pt(100, 500), draw.Pt(400, 480), draw.Pt(700, 500),
-		}, draw.Stroke("#6366f1", 2), draw.StrokeDash("6 4")),
 	)
 
 	_ = visual.Export("output.svg")
 }
 ```
 
+```bash
+go run ./examples/basic
+```
+
+## What you get
+
+| Area | Capabilities |
+|------|----------------|
+| **Visual** | Canvas, layers, groups, viewBox, export / `Bytes` |
+| **Geometry** | Affine matrices, translate / rotate / scale / skew, isometric & oblique |
+| **Drawing** | Circle, ellipse, rect, line, path (incl. arcs), polygon, polyline, text |
+| **Paint** | Fill / stroke (dash, cap, join), gradients, patterns |
+| **Effects** | Filters (blur, glow, shadow, noise), clip paths, masks |
+| **Motion** | Declarative SMIL via `motion` + `draw.Animate` |
+| **Components** | Widgets, ID `Scope`, `Composite`, `instance` placement |
+| **Quality** | Validate (ids, refs, a11y hints), decode existing SVG |
+| **A11y** | Title, desc, role, aria on document and elements |
+
+Core packages use the **standard library only**.
+
 ## Packages
 
 | Package | Role |
 |---------|------|
-| `finite` | Entry: `New` → `Visual` |
+| [`finite`](./finite.go) | Entry: `New` → `Visual` |
 | [`doc`](./docs/doc.md) | Visual/document, layers, viewBox, a11y |
 | [`draw`](./docs/draw.md) | Shapes, text, paint, effects, groups |
-| [`geom`](./docs/geom.md) | Affine matrices and transforms |
+| [`geom`](./docs/geom.md) | Affine transforms |
 | [`motion`](./docs/motion.md) | Declarative animation |
 | [`widget`](./docs/widget.md) | Reusable components |
 | [`instance`](./docs/instance.md) | Place widgets with transforms |
-| [`decode`](./docs/decode.md) | Import existing SVG |
-| [`validate`](./docs/validate.md) | Audit IDs and references |
+| [`decode`](./docs/decode.md) | Import SVG |
+| [`validate`](./docs/validate.md) | Audit output |
 
 ## Examples
 
 ```bash
-go run ./examples/basic
-go run ./examples/logo
-go run ./examples/chart
+go run ./examples/basic   # layers, motion, widgets, validate
+go run ./examples/logo    # path mark
+go run ./examples/chart   # simple bars
 ```
+
+## Design notes
+
+- **Visuals first** — think composition and motion; SVG is the representation.
+- **Stable structure** — ids and a clear tree support tooling and a future JS side.
+- **No dependency creep** — core stays stdlib-only so Studio and embedders stay light.
 
 ## Contributing
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md). Core packages stay dependency-free.
+See [CONTRIBUTING.md](./CONTRIBUTING.md). Run `go test ./...` and keep examples building.
 
 ## License
 
-MIT — see [LICENSE](./LICENSE).
+[MIT](./LICENSE)

@@ -1,25 +1,27 @@
 # Module: instance
 
-Place `widget.Widget` values on a document with geometric transforms.
+Place `widget.Widget` values on a visual with geometric transforms.
 
 ## API
 
 ```go
-instance.At(w, x, y, opts...) *Instance
-```
-
-Options (applied in local space, before translation):
-
-- `WithScale(s)`
-- `WithScaleXY(sx, sy)`
-- `WithRotation(deg)`
-- `WithRotationAround(deg, cx, cy)`
-- `WithTransform(m geom.Matrix)` — replaces local transform
-
-`Instance` implements `doc.Renderable`, so it can be added to a document or layer.
-
-```go
-canvas.Layer("ui").Add(
-    instance.At(myWidget, 40, 40, instance.WithScale(0.8)),
+inst := instance.At(w, x, y,
+    instance.WithScale(1.2),
+    instance.WithRotation(15),
 )
+visual.Layer("ui").Add(inst)
 ```
+
+### Options
+
+| Option | Effect |
+|--------|--------|
+| `WithScale(s)` | Uniform local scale |
+| `WithScaleXY(sx, sy)` | Non-uniform local scale |
+| `WithRotation(deg)` | Local rotation (degrees) |
+| `WithRotationAround(deg, cx, cy)` | Local rotation about a point |
+| `WithTransform(m)` | Replace local matrix |
+
+Local transforms run first; then the instance is translated to `(x, y)`.
+
+`Instance` implements `doc.Renderable`.

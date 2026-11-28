@@ -1,5 +1,4 @@
 # Binaries
-alolyte
 *.exe
 *.out
 
@@ -10,7 +9,6 @@ alolyte
 # Go
 *.test
 *.prof
-go.sum
 
 # Generated SVG output
 output.svg
@@ -24,8 +22,6 @@ output.svg
 *.swo
 .DS_Store
 
-# assets
-COMMIT.md
+# Archives / local notes
 *.zip
-alolyte-*.zip
-alolyte-*/
+COMMIT.md
