@@ -59,7 +59,7 @@ go run ./examples/basic
 | Area | Capabilities |
 |------|----------------|
 | **Visual** | Canvas, layers, groups, viewBox, export / `Bytes` |
-| **Geometry** | Affine matrices, translate / rotate / scale / skew, isometric & oblique |
+| **Geometry** | Affine matrices; isometric / dimetric / cabinet / cavalier; grid & world projection |
 | **Drawing** | Circle, ellipse, rect, line, path (incl. arcs), polygon, polyline, text |
 | **Paint** | Fill / stroke (dash, cap, join), gradients, patterns |
 | **Effects** | Filters (blur, glow, shadow, noise), clip paths, masks |

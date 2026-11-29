@@ -1,14 +1,15 @@
 # Module: geom
 
-The `geom` package is the foundation for all positioning and transformation in Finite.
+Foundation for positioning and transformation in Finite.
 
-It provides a proper 2D affine matrix type and helpers so that transforms can be composed in code instead of by concatenating SVG transform strings.
+Provides a 2D affine matrix type and helpers so transforms are composed in code
+instead of by concatenating SVG transform strings.
 
 ## Core types
 
 ### `Matrix`
 
-Represents the SVG/CSS affine matrix:
+SVG/CSS affine matrix:
 
 ```
 | a  c  e |
@@ -16,38 +17,46 @@ Represents the SVG/CSS affine matrix:
 | 0  0  1 |
 ```
 
-- `Identity()`, `Translate`, `Scale`, `ScaleUniform`, `Rotate`, `RotateAround`, `SkewX`, `SkewY`
-- `Mul` — matrix multiplication
-- `TransformPoint` — apply the matrix to a point
-- `String()` — produces a compact, readable SVG `transform` attribute value when possible
+- `Identity`, `Translate`, `Scale`, `ScaleUniform`, `Rotate`, `RotateAround`, `SkewX`, `SkewY`
+- `Mul`, `TransformPoint`, `String`
 
 ### `Transform` builder
-
-Fluent builder for accumulating operations:
 
 ```go
 tf := geom.NewTransform().
     Translate(100, 80).
     Rotate(30).
     ScaleUniform(1.2)
-
 m := tf.Matrix()
 ```
 
-### Projection helpers
+### 3D-adjacent (depth) helpers
 
-- `Isometric()` — common isometric projection (rotate 30° → skewX -30° → scale Y by √3/2)
-- `Oblique(degrees)` — simple oblique projection via horizontal skew
+Affine-only cues for depth — not a 3D engine.
+
+| API | Purpose |
+|-----|---------|
+| `Isometric()` / `IsometricAngle(deg)` | Isometric-style matrix |
+| `Dimetric(hx, vy)` | Unequal axis foreshortening |
+| `Cabinet(deg)` / `Cavalier(deg)` | Oblique projections |
+| `Oblique(deg)` | Simple horizontal skew |
+| `IsoTile(i,j,k,tw,th)` | Grid index → 2D isometric point |
+| `IsoWorld(x,y,z,s)` | 3D point → isometric 2D |
+| `ObliqueWorld(x,y,z,deg,depthScale)` | 3D point → oblique 2D |
+| `DepthScale(factor)` | Uniform scale as distance cue |
+| `Elevation(k, tileH)` | Raise a layer in iso space |
+
+```go
+// Place a tile on an isometric grid
+x, y := geom.IsoTile(2, 1, 0, 64, 32)
+g := draw.NewGroup(draw.GroupTransform(geom.Compose(
+    geom.Translate(x, y),
+    geom.Isometric(),
+)))
+```
 
 ## Integration
 
-- `draw.Group` accepts `geom.Matrix` via `GroupTransform` and has chainable `Translate` / `Rotate` / `Scale` methods
-- `draw.Transform(m geom.Matrix)` is the preferred way to attach a transform to a shape
-- `instance.At` composes local scale/rotation first, then translation
-- `doc.Document` now has explicit `WithViewBox` and `WithPreserveAspectRatio` for proper coordinate system control
-
-## Design notes
-
-- Zero external dependencies
-- Prefer building matrices with the API over parsing SVG transform strings
-- `String()` intentionally prefers human-readable forms (`translate`, `scale`, `rotate`) when the matrix matches those patterns; otherwise it emits `matrix(...)`
+- `draw.Group`: `GroupTransform`, chainable `Translate` / `Rotate` / `Scale`
+- `draw.Transform(m)` on shapes
+- `instance` placement uses `geom.Matrix`
