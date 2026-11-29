@@ -22,7 +22,7 @@ Finite uses a functional options pattern for styling:
 - `FillGradient(g fillProvider)`
 - `Stroke(color string, width float64)` / `NoFill()`
 - `StrokeDash` / `StrokeLinecap` / `StrokeLinejoin`
-- `Opacity(v float64)`
+- `Opacity(v float64)` / `FillOpacity` / `StrokeOpacity` / `FillRule`
 - `WithFilter(f *Filter)`
 - `WithClip(c *ClipPath)`
 - `WithMask(m *Mask)`

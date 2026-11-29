@@ -61,7 +61,7 @@ go run ./examples/basic
 | **Visual** | Canvas, layers, groups, viewBox, export / `Bytes` |
 | **Geometry** | Affine matrices; isometric / dimetric / cabinet / cavalier; grid & world projection |
 | **Drawing** | Circle, ellipse, rect, line, path (incl. arcs), polygon, polyline, text |
-| **Paint** | Fill / stroke (dash, cap, join), gradients, patterns |
+| **Paint** | Fill / stroke (dash, cap, join, opacity), fill-rule, gradients, patterns |
 | **Effects** | Filters (blur, glow, shadow, noise), clip paths, masks |
 | **Motion** | Declarative SMIL via `motion` + `draw.Animate` |
 | **Components** | Widgets, ID `Scope`, `Composite`, `instance` placement |
@@ -87,9 +87,11 @@ Core packages use the **standard library only**.
 ## Examples
 
 ```bash
-go run ./examples/basic   # layers, motion, widgets, validate
-go run ./examples/logo    # path mark
-go run ./examples/chart   # simple bars
+go run ./examples/showcase  # full claim demo (layers, paint, motion, depth, widgets)
+go run ./examples/depth     # isometric grid + cabinet oblique
+go run ./examples/basic     # composition + validate
+go run ./examples/logo      # path mark
+go run ./examples/chart     # simple bars
 ```
 
 ## Design notes

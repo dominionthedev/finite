@@ -30,8 +30,11 @@ type fillProvider interface {
 type shapeStyle struct {
 	fill           string // hex color, "none", or url(#id)
 	fillDef        string // optional gradient/pattern def to inline
+	fillOpacity    float64 // 0 = unset; else 0–1
+	fillRule       string  // nonzero | evenodd
 	stroke         string
 	strokeWidth    float64
+	strokeOpacity  float64 // 0 = unset; else 0–1
 	strokeDash     string // e.g. "4 2"
 	strokeLinecap  string // butt | round | square
 	strokeLinejoin string // miter | round | bevel
@@ -74,6 +77,12 @@ func (s *shapeStyle) attrString() string {
 	if s.fill != "" {
 		b.WriteString(fmt.Sprintf(` fill="%s"`, s.fill))
 	}
+	if s.fillOpacity > 0 && s.fillOpacity < 1 {
+		b.WriteString(fmt.Sprintf(` fill-opacity="%.4f"`, s.fillOpacity))
+	}
+	if s.fillRule != "" {
+		b.WriteString(fmt.Sprintf(` fill-rule="%s"`, s.fillRule))
+	}
 	if s.stroke != "" {
 		b.WriteString(fmt.Sprintf(` stroke="%s"`, s.stroke))
 		if s.strokeWidth > 0 {
@@ -87,6 +96,9 @@ func (s *shapeStyle) attrString() string {
 		}
 		if s.strokeLinejoin != "" {
 			b.WriteString(fmt.Sprintf(` stroke-linejoin="%s"`, s.strokeLinejoin))
+		}
+		if s.strokeOpacity > 0 && s.strokeOpacity < 1 {
+			b.WriteString(fmt.Sprintf(` stroke-opacity="%.4f"`, s.strokeOpacity))
 		}
 	}
 	if s.opacity > 0 && s.opacity != 1.0 {
@@ -179,6 +191,21 @@ func StrokeLinejoin(value string) ShapeOption {
 // Opacity sets the overall opacity (0.0 to 1.0) of the shape.
 func Opacity(v float64) ShapeOption {
 	return func(s *shapeStyle) { s.opacity = v }
+}
+
+// FillOpacity sets fill-opacity (0–1). Zero leaves the attribute unset.
+func FillOpacity(v float64) ShapeOption {
+	return func(s *shapeStyle) { s.fillOpacity = v }
+}
+
+// StrokeOpacity sets stroke-opacity (0–1). Zero leaves the attribute unset.
+func StrokeOpacity(v float64) ShapeOption {
+	return func(s *shapeStyle) { s.strokeOpacity = v }
+}
+
+// FillRule sets fill-rule ("nonzero" or "evenodd").
+func FillRule(rule string) ShapeOption {
+	return func(s *shapeStyle) { s.fillRule = rule }
 }
 
 // WithFilter attaches an SVG filter (e.g., Blur, Glow, Shadow) to the shape.

@@ -49,3 +49,5 @@ jobs:
           go build -o /tmp/finite-basic ./examples/basic
           go build -o /tmp/finite-chart ./examples/chart
           go build -o /tmp/finite-logo ./examples/logo
+          go build -o /tmp/finite-showcase ./examples/showcase
+          go build -o /tmp/finite-depth ./examples/depth
