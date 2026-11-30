@@ -55,3 +55,25 @@ func TestBytesInvalid(t *testing.T) {
 		t.Fatal("expected error")
 	}
 }
+
+func TestRoundTripGroupAndShapeIDs(t *testing.T) {
+	src := `<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <g id="layer-a" transform="translate(10,10)">
+    <circle id="dot" cx="5" cy="5" r="4" fill="#a78bfa"/>
+  </g>
+</svg>`
+	d, err := decode.Bytes([]byte(src))
+	if err != nil {
+		t.Fatal(err)
+	}
+	out, err := d.Render()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(out, `id="layer-a"`) {
+		t.Fatalf("missing group id: %s", out)
+	}
+	if !strings.Contains(out, `id="dot"`) {
+		t.Fatalf("missing shape id: %s", out)
+	}
+}

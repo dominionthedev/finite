@@ -194,6 +194,9 @@ func toRenderable(n *xmlNode) doc.Renderable {
 func shapeOpts(n *xmlNode) []draw.ShapeOption {
 	var opts []draw.ShapeOption
 
+	if id, ok := n.Attrs["id"]; ok && id != "" {
+		opts = append(opts, draw.ID(id))
+	}
 	if fill, ok := n.Attrs["fill"]; ok && fill != "none" && fill != "" {
 		opts = append(opts, draw.Fill(fill))
 	}
@@ -214,6 +217,9 @@ func shapeOpts(n *xmlNode) []draw.ShapeOption {
 
 func textOpts(n *xmlNode) []draw.TextOption {
 	var opts []draw.TextOption
+	if id, ok := n.Attrs["id"]; ok && id != "" {
+		opts = append(opts, draw.TextID(id))
+	}
 	if fill, ok := n.Attrs["fill"]; ok {
 		opts = append(opts, draw.TextFill(fill))
 	}

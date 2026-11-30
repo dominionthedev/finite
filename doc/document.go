@@ -206,6 +206,55 @@ func (d *Document) Layers() []*Layer {
 	return out
 }
 
+
+// OutlineNode is one slot in the visual tree (root content or a named layer).
+// It is intended for tooling, Studio, and a future JS side — not for rendering.
+type OutlineNode struct {
+	Kind  string // "root" or "layer"
+	Name  string // layer name; empty for root
+	Count int    // direct child renderables
+}
+
+// Outline returns the document structure in draw order (root first, then layers).
+func (d *Document) Outline() []OutlineNode {
+	var out []OutlineNode
+	if len(d.root) > 0 {
+		out = append(out, OutlineNode{Kind: "root", Count: len(d.root)})
+	}
+	for _, l := range d.layers {
+		// Layer children live on the underlying group; Count is layer Add calls
+		// approximated by group child count when available.
+		n := 0
+		if l != nil && l.group != nil {
+			n = l.group.ChildCount()
+		}
+		name := ""
+		if l != nil {
+			name = l.name
+		}
+		out = append(out, OutlineNode{Kind: "layer", Name: name, Count: n})
+	}
+	return out
+}
+
+// LayerNames returns layer names in draw order.
+func (d *Document) LayerNames() []string {
+	names := make([]string, 0, len(d.layers))
+	for _, l := range d.layers {
+		if l != nil {
+			names = append(names, l.name)
+		}
+	}
+	return names
+}
+
+// ReservedIDs returns SVG ids reserved by the document structure (layer names).
+// Child GroupID / shape ID values must not collide with these.
+func (d *Document) ReservedIDs() []string {
+	return d.LayerNames()
+}
+
+
 func (d *Document) viewBoxString() string {
 	w, h := d.ViewBoxWidth, d.ViewBoxHeight
 	if w == 0 {

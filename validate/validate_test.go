@@ -126,3 +126,21 @@ func TestEmptySVG(t *testing.T) {
 		t.Fatal("empty should be invalid")
 	}
 }
+
+func TestDocumentLayerInfo(t *testing.T) {
+	d := doc.NewDocument(50, 50)
+	d.Layer("content").Add(draw.NewCircle(25, 25, 10, draw.ID("c1"), draw.Fill("#fff")))
+	r, err := validate.Document(d)
+	if err != nil {
+		t.Fatal(err)
+	}
+	found := false
+	for _, i := range r.Infos() {
+		if strings.Contains(i.Message, "layers") && strings.Contains(i.Message, "content") {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("expected layer info, got: %s", r)
+	}
+}

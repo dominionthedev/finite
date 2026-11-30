@@ -118,6 +118,15 @@ func (g *Group) Add(rs ...interface{ Render() (string, error) }) *Group {
 	return g
 }
 
+// ChildCount returns the number of direct children.
+func (g *Group) ChildCount() int {
+	if g == nil {
+		return 0
+	}
+	return len(g.children)
+}
+
+
 // Children returns a copy of the group's child list.
 func (g *Group) Children() []interface{ Render() (string, error) } {
 	out := make([]interface{ Render() (string, error) }, len(g.children))

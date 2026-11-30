@@ -10,8 +10,11 @@ d, err := decode.File("icon.svg")
 d, err := decode.Bytes(svgBytes)
 ```
 
-Supports common elements (shapes, groups, text, basic transforms) and re-injects
-`<defs>` as raw fragments. Round-trip is best-effort: Finite is primarily an
-authoring library; decode exists so you can start from existing markup.
+Preserves common shapes, groups (including `id` / transform / opacity), text,
+and re-injects `<defs>` as raw fragments. Shape and group **ids** round-trip so
+tooling and a JS side can keep stable targets.
+
+Layers are an authoring concept: decoded markup lands on the document root
+(and nested groups), not as Finite layers. Round-trip is best-effort.
 
 Prefer `validate.Document` after decode when integrity matters.

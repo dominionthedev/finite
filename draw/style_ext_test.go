@@ -29,3 +29,14 @@ func TestFillStrokeOpacityAndRule(t *testing.T) {
 		}
 	}
 }
+
+func TestShapeID(t *testing.T) {
+	c := draw.NewCircle(1, 2, 3, draw.ID("orb"), draw.Fill("#fff"))
+	svg, err := c.Render()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(svg, `id="orb"`) {
+		t.Fatal(svg)
+	}
+}

@@ -28,6 +28,7 @@ type fillProvider interface {
 }
 
 type shapeStyle struct {
+	id             string // optional SVG id (stable target for tooling / JS)
 	fill           string // hex color, "none", or url(#id)
 	fillDef        string // optional gradient/pattern def to inline
 	fillOpacity    float64 // 0 = unset; else 0–1
@@ -74,6 +75,9 @@ func (s *shapeStyle) buildDefs() string {
 // attrString builds common SVG attribute string.
 func (s *shapeStyle) attrString() string {
 	var b strings.Builder
+	if s.id != "" {
+		b.WriteString(fmt.Sprintf(` id="%s"`, s.id))
+	}
 	if s.fill != "" {
 		b.WriteString(fmt.Sprintf(` fill="%s"`, s.fill))
 	}
@@ -241,6 +245,11 @@ func FillPattern(p *Pattern) ShapeOption {
 		s.fill = p.Ref()
 		s.fillDef = p.Def()
 	}
+}
+
+// ID sets a stable SVG id on the element (for validate, decode, and JS tooling).
+func ID(id string) ShapeOption {
+	return func(s *shapeStyle) { s.id = id }
 }
 
 // Title sets the accessible name as a <title> child element.

@@ -363,3 +363,26 @@ func TestDocumentAccessibility(t *testing.T) {
 		t.Error("desc missing")
 	}
 }
+
+func TestOutlineAndReservedIDs(t *testing.T) {
+	d := doc.NewDocument(100, 100)
+	d.Add(draw.NewCircle(0, 0, 1, draw.Fill("#fff")))
+	d.Layer("bg").Add(draw.NewRect(0, 0, 10, 10, draw.Fill("#000")))
+	d.Layer("fg") // empty
+
+	out := d.Outline()
+	if len(out) < 2 {
+		t.Fatalf("outline: %+v", out)
+	}
+	if out[0].Kind != "root" || out[0].Count != 1 {
+		t.Fatalf("root: %+v", out[0])
+	}
+	names := d.LayerNames()
+	if len(names) != 2 || names[0] != "bg" {
+		t.Fatalf("names: %v", names)
+	}
+	res := d.ReservedIDs()
+	if len(res) != 2 {
+		t.Fatalf("reserved: %v", res)
+	}
+}

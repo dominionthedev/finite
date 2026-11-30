@@ -114,12 +114,29 @@ func (r *Report) add(sev Severity, format string, args ...any) {
 }
 
 // Document validates a Finite document by rendering it and auditing the SVG.
+// It also records structural info (layer names / reserved ids) for tooling.
 func Document(d *doc.Document) (*Report, error) {
+	if d == nil {
+		return nil, fmt.Errorf("validate.Document: document is nil")
+	}
 	svg, err := d.Render()
 	if err != nil {
 		return nil, fmt.Errorf("validate.Document: render failed: %w", err)
 	}
-	return SVG(svg)
+	r, err := SVG(svg)
+	if err != nil {
+		return r, err
+	}
+	// Structure notes for Studio / JS consumers
+	if names := d.LayerNames(); len(names) > 0 {
+		r.add(SeverityInfo, "layers (%d): %s — these names are reserved SVG ids", len(names), strings.Join(names, ", "))
+	}
+	for _, n := range d.Outline() {
+		if n.Kind == "layer" && n.Count == 0 {
+			r.add(SeverityInfo, "layer %q is empty", n.Name)
+		}
+	}
+	return r, nil
 }
 
 // idHit tracks where an id was defined (element local name).

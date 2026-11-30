@@ -127,6 +127,11 @@ func TextRole(role string) TextOption {
 	return func(t *Text) { t.style.role = role }
 }
 
+// TextID sets a stable SVG id on the text element.
+func TextID(id string) TextOption {
+	return func(t *Text) { t.style.id = id }
+}
+
 // TextAnimate attaches declarative animations to the text element.
 func TextAnimate(anims ...*motion.Anim) TextOption {
 	return func(t *Text) { t.style.anims = append(t.style.anims, anims...) }

@@ -65,7 +65,7 @@ go run ./examples/basic
 | **Effects** | Filters (blur, glow, shadow, noise), clip paths, masks |
 | **Motion** | Declarative SMIL via `motion` + `draw.Animate` |
 | **Components** | Widgets, ID `Scope`, `Composite`, `instance` placement |
-| **Quality** | Validate (ids, refs, a11y hints), decode existing SVG |
+| **Quality** | Validate (ids, layers, refs), decode with id round-trip, document outline |
 | **A11y** | Title, desc, role, aria on document and elements |
 
 Core packages use the **standard library only**.

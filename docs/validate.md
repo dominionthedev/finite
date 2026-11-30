@@ -1,36 +1,31 @@
 # Module: validate
 
-Audit SVG output for structural problems before export.
+Audit Finite documents and raw SVG for structural problems.
 
 ## Checks
 
-| Severity | Check |
-|----------|--------|
-| **error** | Malformed XML |
-| **error** | Duplicate `id` values (includes guidance when layer names collide with child `GroupID`s) |
+| Severity | Finding |
+|----------|---------|
+| **error** | Malformed / empty SVG |
+| **error** | Duplicate `id` (includes guidance when layer names collide with child ids) |
 | **error** | `url(#…)` references to missing ids |
-| **error** | Empty input |
-| **warning** | Missing `xmlns` / `viewBox` on root |
-| **warning** | Zero width/height/radius (invisible geometry) |
-| **info** | Unused paint servers / effects (`linearGradient`, `filter`, `clipPath`, …) |
-| **info** | Empty `<g>` groups |
-| **info** | Document summary (element / group / id counts) |
+| **warning** | Missing `xmlns` / `viewBox`; `role="img"` without `<title>` |
+| **warning** | Zero-sized geometry |
+| **info** | Unused paint servers / empty groups / summary counts |
+| **info** | Layer list and reserved ids (`validate.Document`) |
+| **info** | Empty layers |
 
 ## API
 
 ```go
-report, err := validate.Document(canvas)
+report, err := validate.Document(visual)
 if err != nil { /* render failed */ }
 if !report.Valid() {
-    fmt.Fprintln(os.Stderr, report) // prints all severities
-    os.Exit(1)
+    fmt.Fprintln(os.Stderr, report)
 }
-for _, w := range report.Warnings() { fmt.Println("warn:", w) }
-for _, i := range report.Infos()    { fmt.Println("info:", i) }
+for _, i := range report.Infos() {
+    fmt.Println(i)
+}
 ```
 
-### Report helpers
-
-- `Valid()` — no errors
-- `Empty()` — no issues at any severity
-- `Errors()` / `Warnings()` / `Infos()` / `Issues()`
+Also: `validate.SVG(raw string)` for markup not built through Finite.
