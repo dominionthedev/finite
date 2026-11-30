@@ -7,12 +7,12 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/dominionthedev/finite/doc"
+	"github.com/dominionthedev/finite"
 	"github.com/dominionthedev/finite/draw"
 )
 
 func main() {
-	canvas := doc.NewDocument(500, 500).WithBackground("#ffffff")
+	canvas := finite.New(500, 500).WithBackground("#ffffff").WithTitle("Finite logo mark").WithRole("img")
 
 	canvas.Layer("mark").Add(
 		draw.NewPath(

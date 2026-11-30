@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/dominionthedev/finite/doc"
+	"github.com/dominionthedev/finite"
 	"github.com/dominionthedev/finite/draw"
 	"github.com/dominionthedev/finite/geom"
 	"github.com/dominionthedev/finite/motion"
@@ -48,7 +48,7 @@ func (b badge) Render() (string, error) {
 }
 
 func main() {
-	canvas := doc.NewDocument(800, 600).
+	canvas := finite.New(800, 600).
 		WithBackground("#0a0a14").
 		WithTitle("Finite — programmable SVG").
 		WithDescription("Composition demo with layers, isometric geometry, patterns, and widgets.").

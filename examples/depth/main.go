@@ -19,7 +19,7 @@ func main() {
 		WithRole("img")
 
 	// Isometric block stack via IsoTile
-	board := draw.NewGroup(draw.GroupID("iso"))
+	board := draw.NewGroup(draw.GroupID("iso-board"))
 	for i := 0; i < 4; i++ {
 		for j := 0; j < 4; j++ {
 			x, y := geom.IsoTile(float64(i), float64(j), 0, 56, 28)
@@ -48,7 +48,7 @@ func main() {
 
 	// Cabinet oblique sample
 	cab := draw.NewGroup(
-		draw.GroupID("cabinet"),
+		draw.GroupID("cabinet-block"),
 		draw.GroupTransform(geom.Compose(geom.Translate(80, 120), geom.Cabinet(30))),
 	)
 	cab.Add(

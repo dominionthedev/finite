@@ -51,3 +51,6 @@ jobs:
           go build -o /tmp/finite-logo ./examples/logo
           go build -o /tmp/finite-showcase ./examples/showcase
           go build -o /tmp/finite-depth ./examples/depth
+          go build -o /tmp/finite-paint ./examples/paint
+          go build -o /tmp/finite-motion ./examples/motion
+          go build -o /tmp/finite-kitchen ./examples/kitchen

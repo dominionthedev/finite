@@ -7,12 +7,12 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/dominionthedev/finite/doc"
+	"github.com/dominionthedev/finite"
 	"github.com/dominionthedev/finite/draw"
 )
 
 func main() {
-	canvas := doc.NewDocument(800, 400).WithBackground("#f9fafb")
+	canvas := finite.New(800, 400).WithBackground("#f9fafb").WithTitle("Sample bar chart").WithRole("img")
 
 	data := []float64{45, 80, 55, 90, 70, 100, 65}
 	colors := []string{"#f87171", "#fb923c", "#fbbf24", "#34d399", "#22d3ee", "#818cf8", "#c084fc"}

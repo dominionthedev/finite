@@ -87,11 +87,14 @@ Core packages use the **standard library only**.
 ## Examples
 
 ```bash
-go run ./examples/showcase  # full claim demo (layers, paint, motion, depth, widgets)
-go run ./examples/depth     # isometric grid + cabinet oblique
-go run ./examples/basic     # composition + validate
-go run ./examples/logo      # path mark
-go run ./examples/chart     # simple bars
+go run ./examples/showcase  # full claim demo
+go run ./examples/depth     # isometric + cabinet
+go run ./examples/paint     # gradients, filters, clip, mask, pattern
+go run ./examples/motion    # SMIL animation
+go run ./examples/kitchen   # every package + decode round-trip
+go run ./examples/basic
+go run ./examples/logo
+go run ./examples/chart
 ```
 
 ## Design notes
